@@ -1,0 +1,17 @@
+{
+  "name": "OpenNivedan — Nepal Civic Guide & Nivedan Generator",
+  "short_name": "OpenNivedan",
+  "description": "Free, open-source Nepal government procedure checklists and print-ready formal Nepali Unicode Nivedan generator.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A101F",
+  "theme_color": "#DC143C",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

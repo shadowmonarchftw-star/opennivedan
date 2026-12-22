@@ -1,0 +1,313 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Light mode — Clean NepalWeatherAndRain Slate + Nepal Flag Crimson & Royal Blue */
+  --bg-paper: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-desk: #e2e8f0;
+  --border-stone: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --crimson: #c51d34;
+  --crimson-hover: #a8152a;
+  --crimson-text: #c51d34;
+  --crimson-tint: #fff1f2;
+  --navy: #003893;
+  --navy-hover: #00286b;
+  --navy-text: #003893;
+  --navy-tint: #eff6ff;
+  --verified: #15803d;
+  --verified-tint: #ecfdf5;
+}
+
+.dark {
+  /* Dark mode — Deep Slate Night + High-Contrast Crimson & Sky Blue */
+  --bg-paper: #0a0f1a;
+  --bg-surface: #0f172a;
+  --bg-subtle: #162035;
+  --bg-desk: #050811;
+  --border-stone: #1e293b;
+  --border-strong: #334155;
+  --ink: #f8fafc;
+  --ink-muted: #94a3b8;
+  --crimson: #c51d34;
+  --crimson-hover: #dc143c;
+  --crimson-text: #ff4d6d;
+  --crimson-tint: rgba(197, 29, 52, 0.16);
+  --navy: #003893;
+  --navy-hover: #1d4ed8;
+  --navy-text: #38bdf8;
+  --navy-tint: rgba(56, 189, 248, 0.14);
+  --verified: #34d399;
+  --verified-tint: rgba(16, 185, 129, 0.14);
+}
+
+@theme inline {
+  --color-background: var(--bg-paper);
+  --color-foreground: var(--ink);
+  --color-paper: var(--bg-paper);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-desk: var(--bg-desk);
+  --color-stone-border: var(--border-stone);
+  --color-stone-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-crimson: var(--crimson);
+  --color-crimson-hover: var(--crimson-hover);
+  --color-crimson-text: var(--crimson-text);
+  --color-crimson-tint: var(--crimson-tint);
+  --color-navy: var(--navy);
+  --color-navy-hover: var(--navy-hover);
+  --color-navy-text: var(--navy-text);
+  --color-navy-tint: var(--navy-tint);
+  --color-verified: var(--verified);
+  --color-verified-tint: var(--verified-tint);
+  --font-display: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Devanagari", "Kalimati", system-ui, sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Kalimati", "Kokila", "Mangal", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  font-family: "Inter", "Noto Sans Devanagari", "Kalimati", system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* Minimalist 6px scrollbar matching NepalWeatherAndRain */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0a0f1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+::selection {
+  background-color: rgba(197, 29, 52, 0.22);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+.font-display {
+  font-family: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+.font-devanagari {
+  font-family: "Noto Sans Devanagari", "Kalimati", "Kokila", "Mangal", sans-serif;
+}
+
+/* Tactile drafting desk mat framing the live A4 paper */
+.desk-surface {
+  background-color: var(--bg-desk);
+  border: 1px solid var(--border-stone);
+  border-radius: 16px;
+}
+
+/* Official A4 preview sheet — always crisp white paper even in dark mode */
+.a4-sheet {
+  font-family: "Noto Sans Devanagari", "Kalimati", "Kokila", "Mangal", sans-serif;
+  background-color: #ffffff;
+  color: #111111;
+  line-height: 1.9;
+  font-size: 14px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08), 0 18px 40px rgba(15, 23, 42, 0.14);
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.a4-sheet .placeholder-token {
+  background-color: #fff1f2;
+  color: #c51d34;
+  border-bottom: 1px dashed #c51d34;
+  padding: 0 4px;
+  border-radius: 2px;
+  font-size: 0.92em;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.a4-sheet .placeholder-token:hover {
+  background-color: #ffe4e6;
+}
+
+.a4-sheet .print-only-dots {
+  display: none;
+}
+
+/* Subtle paper hero preview shadow */
+.hero-sheet-shadow {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), 0 22px 48px rgba(0, 56, 147, 0.12);
+}
+
+.dark .hero-sheet-shadow {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 26px 56px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes tab-fade {
+  from {
+    opacity: 0.72;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel {
+  animation: tab-fade 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Clean A4 official document print stylesheet */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 18mm;
+  }
+
+  html,
+  body,
+  html.dark,
+  html.dark body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  main,
+  section,
+  div {
+    overflow: visible !important;
+  }
+
+  .desk-surface {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-zoom-reset {
+    transform: none !important;
+    width: 100% !important;
+  }
+
+  .print-reset-layout {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+  }
+
+  #nivedan-print-area {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: "Noto Sans Devanagari", "Kalimati", "Kokila", "Mangal", sans-serif !important;
+    font-size: 11pt !important;
+    line-height: 1.55 !important;
+  }
+
+  #nivedan-print-area .placeholder-token {
+    display: none !important;
+  }
+
+  #nivedan-print-area .print-only-dots {
+    display: inline !important;
+    color: #000000 !important;
+  }
+
+  #nivedan-print-area table {
+    border-collapse: collapse !important;
+    page-break-inside: avoid;
+  }
+
+  /* Tighter spacing than on screen so typical letters fit one page */
+  #nivedan-print-area > * {
+    margin-top: 4mm !important;
+  }
+
+  #nivedan-print-area > :first-child {
+    margin-top: 0 !important;
+  }
+
+  #nivedan-print-area th,
+  #nivedan-print-area td {
+    padding-top: 0.6mm !important;
+    padding-bottom: 0.6mm !important;
+  }
+
+  #nivedan-print-area .print-signature {
+    margin-top: 5mm !important;
+  }
+
+  #nivedan-print-area .print-sign-space {
+    margin-top: 9mm !important;
+  }
+
+  #nivedan-print-area .print-avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
